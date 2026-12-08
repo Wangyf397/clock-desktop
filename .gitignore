@@ -4,3 +4,4 @@ build/
 .ghconfig/
 .cache/
 node_modules/
+Singleton*
