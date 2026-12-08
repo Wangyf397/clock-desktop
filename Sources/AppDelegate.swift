@@ -50,11 +50,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     // MARK: - 菜单栏
 
     private func buildStatusItem() {
-        statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
+        statusItem = NSStatusBar.system.statusItem(withLength: 24)
         if let button = statusItem.button {
-            let image = NSImage(systemSymbolName: "clock", accessibilityDescription: "副屏时钟")
-            image?.isTemplate = true
-            button.image = image
+            let icon = Self.makeStatusIcon()
+            button.image = icon
+            button.imagePosition = .imageOnly
             button.toolTip = "副屏时钟"
         }
         let menu = NSMenu()
@@ -361,6 +361,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     private func secondsSinceLastInput() -> CFTimeInterval {
         CGEventSource.secondsSinceLastEventType(.hidSystemState, eventType: .null)
+    }
+
+    private static func makeStatusIcon() -> NSImage {
+        if let path = Bundle.main.path(forResource: "AppIcon", ofType: "icns"),
+           let icon = NSImage(contentsOfFile: path) {
+            icon.size = NSSize(width: 18, height: 18)
+            return icon
+        }
+        let fallback = NSImage(systemSymbolName: "clock", accessibilityDescription: "副屏时钟") ?? NSImage(size: NSSize(width: 18, height: 18))
+        fallback.isTemplate = true
+        return fallback
     }
 
     // MARK: - 屏幕
