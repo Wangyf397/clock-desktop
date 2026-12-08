@@ -14,16 +14,19 @@ body {
   user-select: none;
 }
 
-#stage {
-  position: fixed;
-  inset: 0;
-  overflow: hidden;
-  background: var(--bg);
+:root {
   --bg: #000;
   --card: #19191b;
   --digit: #f8f8f5;
   --date: #808084;
   --font: "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: var(--bg);
 }
 
 #content {

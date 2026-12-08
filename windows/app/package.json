@@ -1,7 +1,7 @@
 {
   "name": "clock-desktop",
   "productName": "Clock Desktop",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Flip clock for a secondary display",
   "main": "main.js",
   "author": "Wangyf397",
