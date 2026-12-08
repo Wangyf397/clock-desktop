@@ -2,3 +2,5 @@ build/
 .DS_Store
 *.zip
 .ghconfig/
+.cache/
+node_modules/

@@ -1,6 +1,6 @@
 # 副屏时钟（ClockSaver）
 
-macOS 上的翻页钟屏保：只在指定屏幕上全屏显示，主屏照常使用。
+macOS / Windows 上的翻页钟屏保：只在指定屏幕上全屏显示，主屏照常使用。
 
 ![默认效果](screenshot.png)
 
@@ -16,7 +16,21 @@ macOS 上的翻页钟屏保：只在指定屏幕上全屏显示，主屏照常�
 
 ![显示秒 + 午夜蓝](screenshot-seconds.png)
 
+## Windows 版
+
+Windows 免安装包在 [Releases](https://github.com/Wangyf397/clock-desktop/releases/latest) 下载 `ClockDesktop-Windows-x64.zip`，解压后双击 `ClockDesktop.exe`。
+
+![Windows 版](windows/screenshot.png)
+
+- 时钟铺满副屏（没有副屏时用主屏），单击时钟或按 `Esc` 关闭
+- 托盘图标在任务栏右下角，右键可设置：显示/隐藏、启动时自动显示、空闲触发、显示屏幕、显示秒、12 小时制、字体、主题、防烧屏漂移、防止屏幕休眠
+- 首次运行 SmartScreen 可能提示「未知发布者」，点「更多信息 → 仍要运行」
+- 配置保存在 `%APPDATA%\Clock Desktop\settings.json`
+
+Windows 版源码在 [windows/](windows/)，用 Electron 实现，和 macOS 版共用同一套视觉与功能。
+
 ## 使用
+
 
 1. 双击 `build/ClockSaver.app`（放在哪个目录都行，不必放 /Applications）
 2. 菜单栏出现一个时钟图标，时钟出现在副屏
@@ -83,5 +97,9 @@ ClockSaver/
 │   └── Settings.swift       # UserDefaults 配置
 ├── Info.plist
 ├── build.sh
-└── install.sh
+├── install.sh
+└── windows/
+    ├── app/                 # Electron 应用（主进程 + 渲染进程）
+    ├── tools/make-icons.js  # 图标生成
+    └── build-windows.sh     # 打包 Windows 免安装 zip
 ```

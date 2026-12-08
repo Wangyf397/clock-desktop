@@ -1,0 +1,224 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+  cursor: none;
+  user-select: none;
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: var(--bg);
+  --bg: #000;
+  --card: #19191b;
+  --digit: #f8f8f5;
+  --date: #808084;
+  --font: "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+}
+
+#content {
+  position: absolute;
+  inset: 0;
+  transition: transform 2s linear;
+}
+
+.theme-classic {
+  --bg: #000;
+  --card: #19191b;
+  --digit: #f8f8f5;
+  --date: #808084;
+}
+
+.theme-midnight {
+  --bg: #030409;
+  --card: #0e1628;
+  --digit: #ebf2ff;
+  --date: #7386a8;
+}
+
+.theme-warm {
+  --bg: #0b0907;
+  --card: #1d1814;
+  --digit: #f5e8d6;
+  --date: #998d7f;
+}
+
+.font-system {
+  --font: "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+}
+
+.font-rounded {
+  --font: "Arial Rounded MT Bold", "Segoe UI", "PingFang SC", sans-serif;
+}
+
+.font-mono {
+  --font: "Cascadia Mono", "Consolas", "SF Mono", monospace;
+}
+
+.font-serif {
+  --font: Georgia, "Times New Roman", "Songti SC", serif;
+}
+
+#date {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  color: var(--date);
+  letter-spacing: 0.05em;
+  font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+  font-weight: 500;
+}
+
+#cards {
+  position: absolute;
+  inset: 0;
+}
+
+.card {
+  position: absolute;
+  perspective: 700px;
+  overflow: hidden;
+  border-radius: var(--radius, 8px);
+}
+
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 8;
+}
+
+.half {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  overflow: hidden;
+  background-color: var(--card);
+}
+
+.half.top {
+  top: 0;
+  border-radius: var(--radius, 8px) var(--radius, 8px) 0 0;
+  background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0.03), rgba(0, 0, 0, 0.52));
+}
+
+.half.bottom {
+  bottom: 0;
+  border-radius: 0 0 var(--radius, 8px) var(--radius, 8px);
+  background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.52), rgba(255, 255, 255, 0.02));
+}
+
+.glyph {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 200%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--digit);
+  font-family: var(--font);
+  font-weight: 700;
+}
+
+.half.top .glyph,
+.flap.top .glyph {
+  top: 0;
+}
+
+.half.bottom .glyph,
+.flap.bottom .glyph {
+  top: -100%;
+}
+
+.seam {
+  position: absolute;
+  left: 0;
+  top: calc(50% - 0.5px);
+  width: 100%;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 6;
+}
+
+.flap {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  overflow: hidden;
+  z-index: 5;
+  backface-visibility: hidden;
+  will-change: transform;
+  background-color: var(--card);
+}
+
+.flap.top {
+  top: 0;
+  border-radius: var(--radius, 8px) var(--radius, 8px) 0 0;
+  background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0.03), rgba(0, 0, 0, 0.52));
+  transform-origin: 50% 100%;
+  transition: transform 170ms cubic-bezier(0.45, 0, 0.7, 1);
+}
+
+.flap.bottom {
+  top: 50%;
+  border-radius: 0 0 var(--radius, 8px) var(--radius, 8px);
+  background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.52), rgba(255, 255, 255, 0.02));
+  transform-origin: 50% 0;
+  transition: transform 220ms cubic-bezier(0.3, 0, 0.3, 1);
+}
+
+.flap .shade {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.flap.top .shade {
+  transition: opacity 170ms linear;
+}
+
+.flap.bottom .shade {
+  opacity: 0.55;
+  transition: opacity 220ms linear;
+}
+
+.colon {
+  position: absolute;
+}
+
+.colon i {
+  position: absolute;
+  left: 50%;
+  width: var(--dot, 10px);
+  height: var(--dot, 10px);
+  margin-left: calc(var(--dot, 10px) / -2);
+  border-radius: 50%;
+  background: var(--digit);
+  opacity: 0.62;
+}
+
+.colon i:first-child {
+  top: calc(50% - var(--spacing, 24px) / 2 - var(--dot, 10px) / 2);
+}
+
+.colon i:last-child {
+  top: calc(50% + var(--spacing, 24px) / 2 - var(--dot, 10px) / 2);
+}
